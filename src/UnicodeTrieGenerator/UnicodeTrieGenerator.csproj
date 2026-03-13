@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+
+    <!--TODO: Figure out why this is not being properly assigned via global props-->
+    <DefineConstants>$(DefineConstants);SUPPORTS_HASHCODE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\tests\Nedev.Fonts.Tests\Unicode\UnicodeTypeMaps.cs" Link="UnicodeTypeMaps.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\BidiCharacterType.cs" Link="BidiCharacterType.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\BidiPairedBracketType.cs" Link="BidiPairedBracketType.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\GraphemeClusterClass.cs" Link="GraphemeClusterClass.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\ArabicJoiningGroup.cs" Link="ArabicJoiningGroup.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\ArabicJoiningType.cs" Link="ArabicJoiningType.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\IndicPositionalCategory.cs" Link="IndicPositionalCategory.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\IndicSyllabicCategory.cs" Link="IndicSyllabicCategory.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\LineBreakClass.cs" Link="LineBreakClass.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\Resources\IndicShapingData.cs" Link="IndicShapingData.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\ScriptClass.cs" Link="ScriptClass.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\UnicodeTrie.cs" Link="UnicodeTrie.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\UnicodeTrieBuilder.cs" Link="UnicodeTrieBuilder.cs" />
+    <Compile Include="..\Nedev.Fonts\Unicode\VerticalOrientationType.cs" Link="VerticalOrientationType.cs" />
+
+
+    <Compile Include="..\Nedev.Fonts\ArraySlice{T}.cs" Link="StateAutomation\ArraySlice{T}.cs" />
+    <Compile Include="..\Nedev.Fonts\ReadOnlyArraySlice{T}.cs" Link="StateAutomation\ReadOnlyArraySlice{T}.cs" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <PackageReference Include="Pegasus" Version="4.1.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="StateAutomation\Grammar.peg" />
+    <PegGrammar Include="StateAutomation\Grammar.peg" />
+    <InternalsVisibleTo Include="Nedev.Fonts.Tests" Key="$(SixLaborsPublicKey)" />
+  </ItemGroup>
+
+  <Import Project="..\..\shared-infrastructure\src\SharedInfrastructure\SharedInfrastructure.projitems" Label="Shared" />
+
+</Project>
