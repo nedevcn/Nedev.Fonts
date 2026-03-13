@@ -17,7 +17,7 @@ Nedev.Fonts
 
 </div>
 
-**Nedev.Fonts** is a new cross-platform font loading and drawing library.
+**Nedev.Fonts** is a fork of [SixLabors/Fonts](https://github.com/SixLabors/Fonts) and provides a cross-platform font loading and drawing library.
 
 ## License
 
